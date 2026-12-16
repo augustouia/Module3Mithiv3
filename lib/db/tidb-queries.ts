@@ -1,23 +1,22 @@
 import 'server-only'
-import { bins, warehouses } from '@/lib/wms/data'
 import type { StaffUser } from '@/lib/wms/permissions'
 import { can } from '@/lib/wms/permissions'
-import type { LowStockAlert, Movement, Product, Reservation } from '@/lib/wms/types'
+import type { LowStockAlert, Movement, Product, Reservation, StorageBin, Warehouse } from '@/lib/wms/types'
 import { tidbQuery, initTidbSchema, seedTidbIfEmpty } from './tidb'
 
 export interface WmsSnapshot {
-  warehouses: typeof warehouses
-  bins: typeof bins
+  warehouses: Warehouse[]
+  bins: StorageBin[]
   products: Product[]
   movements: Movement[]
   reservations: Reservation[]
   alerts: LowStockAlert[]
 }
 
-/** Initialize TiDB schema and seed data on first run */
+/** No auto-init, no auto-seed — assume tables/views exist in TiDB Cloud */
 export async function ensureTidbReady(): Promise<void> {
-  await initTidbSchema()
-  await seedTidbIfEmpty()
+  // initTidbSchema() disabled
+  // seedTidbIfEmpty() disabled
 }
 
 /** Loads only what the signed-in staff member is allowed to see. */
@@ -27,25 +26,25 @@ export async function loadTidbSnapshot(staff: StaffUser): Promise<WmsSnapshot> {
   const warehouseClause = scope === null ? '' : 'WHERE warehouseId = ?'
   const warehouseParams = scope === null ? [] : [scope]
 
-  const productsSql = `SELECT * FROM products ${warehouseClause} ORDER BY id`
-  const products = await tidbQuery<Product>(productsSql, warehouseParams)
+  const [products, movements, reservations, alerts, warehouses, bins] = await Promise.all([
+    tidbQuery<Product>(`SELECT * FROM products ${warehouseClause} ORDER BY id`, warehouseParams),
+    tidbQuery<Movement>(`SELECT * FROM movements ${warehouseClause} ORDER BY id DESC`, warehouseParams),
+    can(staff.role, 'reservation:view')
+      ? tidbQuery<Reservation>(`SELECT * FROM reservations ${warehouseClause} ORDER BY id DESC`, warehouseParams)
+      : Promise.resolve([] as Reservation[]),
+    tidbQuery<LowStockAlert>(`SELECT * FROM alerts ${warehouseClause} ORDER BY id DESC`, warehouseParams),
+    tidbQuery<Warehouse>(`SELECT * FROM warehouses_view ${warehouseClause} ORDER BY id`, warehouseParams),
+    tidbQuery<StorageBin>(`SELECT * FROM bins ${warehouseClause} ORDER BY id`, warehouseParams),
+  ])
 
   // Filter cost if not permitted
   const filteredProducts = products.map((p) =>
     can(staff.role, 'cost:view') ? p : { ...p, averageCost: 0 }
   )
 
-  const [movements, reservations, alerts] = await Promise.all([
-    tidbQuery<Movement>(`SELECT * FROM movements ${warehouseClause} ORDER BY id DESC`, warehouseParams),
-    can(staff.role, 'reservation:view')
-      ? tidbQuery<Reservation>(`SELECT * FROM reservations ${warehouseClause} ORDER BY id DESC`, warehouseParams)
-      : Promise.resolve([] as Reservation[]),
-    tidbQuery<LowStockAlert>(`SELECT * FROM alerts ${warehouseClause} ORDER BY id DESC`, warehouseParams),
-  ])
-
   return {
-    warehouses: scope === null ? warehouses : warehouses.filter((w) => w.id === scope),
-    bins: scope === null ? bins : bins.filter((b) => b.warehouseId === scope),
+    warehouses,
+    bins,
     products: filteredProducts,
     movements,
     reservations,
