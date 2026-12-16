@@ -102,7 +102,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         className="mt-6 flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-sidebar-border"
       >
         <LifeBuoy className="size-4 text-sidebar-muted" aria-hidden="true" />
-        <span className="flex-1">Support</span>
+        <span className="flex-1">Contact Support</span>
         <span className="sr-only">(opens in a new tab)</span>
       </a>
 
