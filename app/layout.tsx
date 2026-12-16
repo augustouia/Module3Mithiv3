@@ -20,6 +20,11 @@ export const metadata: Metadata = {
   description:
     'Manage stock levels, storage bins, movements, reservations and low stock alerts across every Mithi warehouse. Tara na, Sis!',
   generator: 'v0.app',
+  icons: {
+    icon: '/icon.svg',
+    shortcut: '/icon.svg',
+    apple: '/apple-icon.png',
+  },
 }
 
 export const viewport: Viewport = {

@@ -25,7 +25,7 @@ export function StaffSignIn({ error }: { error: boolean }) {
           className="flex w-fit items-center gap-2 text-sm text-sidebar-muted underline-offset-4 hover:text-sidebar-foreground hover:underline"
         >
           <LifeBuoy className="size-4" aria-hidden="true" />
-          Need help? Contact customer support
+          Need help? Contact support
         </a>
       </section>
 
