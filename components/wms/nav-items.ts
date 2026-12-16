@@ -11,6 +11,7 @@ export const NAV_SECTIONS: NavSection[] = [
       { href: '/warehouses', label: 'Warehouse Map', description: 'Zones, racks & bin occupancy' },
       { href: '/inventory', label: 'Inventory', description: 'Physical, reserved & available stock' },
       { href: '/movements', label: 'Stock Movements', description: 'Immutable movement ledger' },
+      { href: '/schedule', label: 'Schedule', description: 'Inventory tasks & cycle counts' },
     ],
   },
   {

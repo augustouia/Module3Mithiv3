@@ -80,8 +80,8 @@ export function allowedMovementTypes(role: StaffRole): MovementType[] {
 }
 
 const ROLE_ROUTES: Record<StaffRole, string[]> = {
-  WAREHOUSE_PERSONNEL: ['/', '/warehouses', '/inventory', '/movements', '/alerts'],
-  INVENTORY_STAFF: ['/', '/warehouses', '/inventory', '/movements', '/reservations', '/alerts', '/reports'],
+  WAREHOUSE_PERSONNEL: ['/', '/warehouses', '/inventory', '/movements', '/alerts', '/schedule'],
+  INVENTORY_STAFF: ['/', '/warehouses', '/inventory', '/movements', '/reservations', '/alerts', '/reports', '/schedule'],
 }
 
 export function canAccessRoute(role: StaffRole, pathname: string) {
