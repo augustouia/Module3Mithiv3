@@ -11,12 +11,7 @@ import { useWms } from './wms-provider'
 export function BrandMark() {
   return (
     <div className="flex items-center gap-3">
-      <span
-        aria-hidden="true"
-        className="flex size-11 items-center justify-center rounded-full bg-sidebar-primary font-display text-xl font-extrabold italic text-sidebar-primary-foreground"
-      >
-        M
-      </span>
+      <img src="/mithi-circlelogo.png" alt="Mithi" className="size-11 rounded-full" />
       <span className="flex flex-col leading-tight">
         <span className="font-display text-xl font-extrabold text-sidebar-foreground">Mithi</span>
         <span className="text-[10px] font-medium tracking-[0.2em] text-sidebar-muted">WAREHOUSE</span>
@@ -107,7 +102,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
         className="mt-6 flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium text-sidebar-foreground transition-colors hover:bg-sidebar-border"
       >
         <LifeBuoy className="size-4 text-sidebar-muted" aria-hidden="true" />
-        <span className="flex-1">Customer Support</span>
+        <span className="flex-1">Support</span>
         <span className="sr-only">(opens in a new tab)</span>
       </a>
 
