@@ -8,8 +8,16 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 22.5.0
-      - key: DATABASE_URL
-        sync: false
+      - key: DB_HOST
+        value: gateway01.ap-southeast-1.prod.aws.tidbcloud.com
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_NAME
+        value: mithi_v2
+      - key: DB_USER
+        value: 323ib8gqNPJCmo6.root
+      - key: DB_PASSWORD
+        value: 3uhraqrsazLC4izh
       - key: NEXTAUTH_SECRET
         generateValue: true
       - key: NEXTAUTH_URL
